@@ -1,7 +1,8 @@
 .pyqs-page {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
-    sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", sans-serif;
   min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
 }
 
 /* Hero Section */
@@ -22,7 +23,7 @@
 /* Selection Section */
 .pyqs-selection {
   padding: 40px 20px;
-  background-color: #fff;
+  background-color: var(--card);
 }
 
 .pyqs-form {
@@ -41,19 +42,27 @@
 .form-group label {
   font-weight: 600;
   margin-bottom: 8px;
+  color: var(--heading);
 }
 
 .form-group select {
   padding: 10px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--border);
   border-radius: 6px;
   font-size: 1rem;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.form-group select:focus {
+  outline: none;
+  border-color: var(--brand);
 }
 
 /* Results Section */
 .pyqs-results {
   padding: 40px 20px;
-  background-color: #f8f9fa;
+  background-color: var(--bg);
   text-align: center;
 }
 
@@ -61,11 +70,12 @@
   font-size: 1.6rem;
   margin-bottom: 20px;
   font-weight: 600;
+  color: var(--heading);
 }
 
 /* Prompt Text */
 .prompt {
-  color: #999;
+  color: var(--muted);
   font-style: italic;
   font-size: 1rem;
   margin-top: 20px;
@@ -82,35 +92,46 @@
 
 /* Individual PYQ Card */
 .pyq-card {
-  background-color: #fff;
+  background-color: var(--card);
   padding: 20px;
   border-radius: 12px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   text-align: left;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid transparent;
+}
+
+html[data-theme="dark"] .pyq-card {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border);
 }
 
 .pyq-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  border-color: var(--brand);
+}
+
+html[data-theme="dark"] .pyq-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 .pyq-card h3 {
   font-size: 1.1rem;
   margin-bottom: 10px;
-  color: #333;
+  color: var(--heading);
 }
 
 .pyq-card p {
   font-size: 0.95rem;
-  color: #555;
+  color: var(--muted);
   margin: 4px 0;
 }
 
 .pyq-card button {
   margin-top: 10px;
   padding: 8px 14px;
-  background-color: #6b6bcf;
+  background-color: var(--brand);
   color: white;
   border: none;
   border-radius: 6px;
@@ -120,7 +141,7 @@
 }
 
 .pyq-card button:hover {
-  background-color: #5858b6;
+  filter: brightness(1.1);
 }
 
 
@@ -142,7 +163,7 @@
   }
 
   .form-group {
-    min-width: 200px; /* Allow form groups to be a bit smaller */
+    min-width: 200px;
   }
   
   .pyqs-results-box h2 {
@@ -154,7 +175,7 @@
 @media (max-width: 480px) {
   .pyqs-hero {
     padding: 40px 10px;
-    border-radius: 0; /* Full-width hero on mobile */
+    border-radius: 0;
   }
 
   .pyqs-hero h1 {
@@ -166,12 +187,11 @@
   }
 
   .form-group {
-    width: 100%; /* Make form groups stack vertically */
+    width: 100%;
     min-width: 0;
   }
 
   .pyqs-cards-grid {
-    /* Adjust grid to ensure cards don't get too small */
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 16px;
   }

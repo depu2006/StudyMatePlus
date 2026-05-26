@@ -18,13 +18,14 @@ import MindMapEditor from "./pages/MindMapEditor";
 import Profile from "./pages/Profile.js";
 import SubmitFeedback from "./pages/SubmitFeedback";
 import Todo from "./pages/Todo";
-
+import ChatBot from "./pages/ChatBot";
 
 const App = () => {
   return (
     <ThemeProvider>
       <Router>
         <Navbar />
+        <ChatBot />
         <div style={{ padding: "2rem" }}>
           <ScrollToTop />
           <Routes>
@@ -38,7 +39,7 @@ const App = () => {
           <Route path="/feedback" element={<Feedback />} />
           <Route path="/about" element={<About />} />
           <Route path="/privacy" element={<Privacy />} />
-          <Route path="/privacy" element={<Privacy />} />
+          
           <Route path="/contribute" element={<Contribute />} />
           <Route path="/mindmap" element={<MindMapEditor />} />
           <Route path="/contact" element={<Contact />} />

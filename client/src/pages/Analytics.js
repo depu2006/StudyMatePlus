@@ -11,12 +11,15 @@ import {
 } from 'chart.js';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaArrowUp } from "react-icons/fa";
+import { useTheme } from '../theme/ThemeProvider';
 import './Analytics.css';
 import './ScrollToTop.css';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, ArcElement, Tooltip, Legend);
 
 const Analytics = () => {
+  const { theme } = useTheme();
+
   // Animation Variants
   const fadeInUp = {
     hidden: { opacity: 0, y: 40 },
@@ -63,6 +66,38 @@ const Analytics = () => {
     ],
   };
 
+  // Chart configuration to support Dark Mode
+  const textColor = theme === 'dark' ? '#c7cfdb' : '#6b7280';
+  const gridColor = theme === 'dark' ? '#263243' : '#e2e8f0';
+
+  const barOptions = {
+    responsive: true,
+    plugins: {
+      legend: {
+        labels: { color: textColor }
+      }
+    },
+    scales: {
+      x: {
+        ticks: { color: textColor },
+        grid: { color: gridColor }
+      },
+      y: {
+        ticks: { color: textColor },
+        grid: { color: gridColor }
+      }
+    }
+  };
+
+  const pieOptions = {
+    responsive: true,
+    plugins: {
+      legend: {
+        labels: { color: textColor }
+      }
+    }
+  };
+
   // State to track selected subject
   const [selectedSubject, setSelectedSubject] = useState('all');
 
@@ -98,31 +133,31 @@ const Analytics = () => {
     let fileUrl = '';
     switch (subject.toLowerCase()) {
       case 'dsa':
-        fileUrl = '/notes/dsa.pdf'; // Replace with actual path or URL
+        fileUrl = '/notes/dsa.pdf';
         break;
       case 'dbms':
-        fileUrl = '/notes/dbms.pdf'; // Replace with actual path or URL
+        fileUrl = '/notes/dbms.pdf';
         break;
       case 'cn':
-        fileUrl = '/notes/cn.pdf'; // Replace with actual path or URL
+        fileUrl = '/notes/cn.pdf';
         break;
       case 'os':
-        fileUrl = '/notes/os.pdf'; // Replace with actual path or URL
+        fileUrl = '/notes/os.pdf';
         break;
       case 'java':
-        fileUrl = '/notes/java.pdf'; // Replace with actual path or URL
+        fileUrl = '/notes/java.pdf';
         break;
       case 'python':
-        fileUrl = '/notes/python.pdf'; // Replace with actual path or URL
+        fileUrl = '/notes/python.pdf';
         break;
       default:
-        fileUrl = ''; // No download for 'all'
+        fileUrl = '';
     }
 
     if (fileUrl) {
       const link = document.createElement('a');
       link.href = fileUrl;
-      link.download = `${subject}_notes.pdf`; // Customize filename
+      link.download = `${subject}_notes.pdf`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -159,11 +194,11 @@ const Analytics = () => {
         >
           <motion.div className="chart-container" variants={scaleIn} whileHover={{ y: -5, boxShadow: "0 12px 28px rgba(0,0,0,0.1)" }}>
             <h2>PYQs by Subject (Bar Chart)</h2>
-            <Bar data={barData} />
+            <Bar data={barData} options={barOptions} />
           </motion.div>
           <motion.div className="chart-container" variants={scaleIn} whileHover={{ y: -5, boxShadow: "0 12px 28px rgba(0,0,0,0.1)" }}>
             <h2>PYQ Subject Distribution (Pie Chart)</h2>
-            <Pie data={pieData} />
+            <Pie data={pieData} options={pieOptions} />
           </motion.div>
         </motion.section>
 

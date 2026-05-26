@@ -75,14 +75,15 @@ cd StudyMatePlus
 To install the required dependencies, run the following commands:
 
 ```bash
-npm install         # Install server-side dependencies
-cd client
-npm install         # Install frontend (React) dependencies
+cd server
+npm install         # Install backend dependencies
+cd ../client
+npm install         # Install frontend dependencies
 ```
 
 ### 4. Configure Environment Variables
 
-Create a `.env` file in both the root and `client/` directories using the `.env.example` file provided as a reference.
+Create a `.env` file in the `server/` directory using the root `.env.example` file as a reference. If your frontend also needs environment variables, create a `.env` file in `client/` as needed.
 
 Update values like your MongoDB URI and secret keys.
 Example
@@ -98,7 +99,8 @@ Start both the backend and frontend:
 
 ```bash
 # Terminal 1
-npm run dev         # Runs server on localhost:5000 (or your preferred port)
+cd server
+npm run dev         # Runs backend on localhost:5000 (or your preferred port)
 
 # Terminal 2
 cd client

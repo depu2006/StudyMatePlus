@@ -1,9 +1,9 @@
 .scroll-to-top {
   position: fixed;
-  bottom: 30px;
-  right: 30px;
-  background: linear-gradient(135deg, #facc15, #fbbf24); /* matches yellow accent */
-  color: black;
+  bottom: 26px;
+  right: 90px;
+  background: var(--brand); /* Changes according to theme */
+  color: white;
   font-size: 20px;
   font-weight: bold;
   width: 45px;
@@ -11,16 +11,34 @@
   border: none;
   border-radius: 50%;
   cursor: pointer;
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
   z-index: 999;
-  transition: transform 0.2s ease, background 0.3s ease;
+  transition: transform 0.2s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+html[data-theme="dark"] .scroll-to-top {
+  background: linear-gradient(135deg, #facc15, #fbbf24); /* Yellow accent for dark mode */
+  color: var(--text);
 }
 
 .scroll-to-top:hover {
-  background: linear-gradient(135deg, #fbbf24, #eab308);
   transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  filter: brightness(1.1);
 }
 
 .scroll-to-top:active {
   transform: scale(0.95);
 }
+
+/* Adjust scroll-to-top offset for responsiveness */
+@media (max-width: 480px) {
+  .scroll-to-top {
+    bottom: 22px;
+    right: 82px;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+}
+
